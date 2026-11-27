@@ -12,9 +12,12 @@ import Settings from '@/pages/Settings/Settings';
 import '@/App.css';
 
 function App() {
+  const stage = (import.meta.env.VITE_STAGE || '').toLowerCase().trim();
+  const basename = stage === 'prod' ? '/workportal' : '/';
+
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={basename}>
         <Routes>
           {/* Guest Routes (e.g. /login) - auto redirects to /dashboard if logged in */}
           <Route element={<GuestRoutes />}>

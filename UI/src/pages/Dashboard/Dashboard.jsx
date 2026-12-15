@@ -2,6 +2,9 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Users,
+  ScanLine,
+  Database,
+  FolderKanban,
   ShieldCheck,
   ClipboardList,
   User,
@@ -21,6 +24,30 @@ export default function Dashboard() {
     : 'Active';
 
   const stats = [
+    {
+      title: 'Examination Projects',
+      value: 'Workflow Hub',
+      description: 'Project setup, Copy Receiving, Copy Coding, OMR & Image Correction',
+      icon: FolderKanban,
+      color: 'border-indigo-200 text-indigo-700 bg-indigo-50',
+      action: () => navigate('/projects'),
+    },
+    {
+      title: 'Barcode Flap Correction',
+      value: 'Error Verification',
+      description: 'Online flap image inspection & algorithm validation',
+      icon: ScanLine,
+      color: 'border-violet-200 text-violet-700 bg-violet-50',
+      action: () => navigate('/barcode-correction'),
+    },
+    {
+      title: 'Masters & Bulk Import',
+      value: '8 Master Tables',
+      description: 'Manage Colleges, Category, Subjects, Centres, Forms, Marks & Scheme',
+      icon: Database,
+      color: 'border-sky-200 text-sky-700 bg-sky-50',
+      action: () => navigate('/masters'),
+    },
     {
       title: 'Student Directory',
       value: 'Access Records',

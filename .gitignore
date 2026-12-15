@@ -35,3 +35,7 @@ AdminLogs_SSMS_Script.sql
 # Documentation
 DOCS/
 docs/
+
+# Python
+__pycache__/
+*.py[cod]
